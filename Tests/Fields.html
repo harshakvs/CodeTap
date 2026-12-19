@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>CodeSprig local field checks</title>
+<title>CodeTap local field checks</title>
 <script src="../Chrome/field.js"></script>
 <body>
 <form><input autocomplete="one-time-code" id="test"></form>
@@ -60,5 +60,18 @@
   setup('<label>Security code<input type="tel"></label>');
   check(probe() && probe("123456"));
   check(!submitted && inputs === 2);
+  const split = '<input maxlength="1" size="1" autocomplete="one-time-code">'.repeat(6);
+  setup(split);
+  check(probe() && !probe("1234"));
+  check(probe() && !probe("ABCD12"));
+  check(probe() && probe("000123"));
+  check([...form.children].map(f => f.value).join("") === "000123" && !submitted);
+  setup(split);
+  form.lastElementChild.readOnly = true;
+  check(!probe());
+  setup(split);
+  check(probe());
+  form.lastElementChild.replaceWith(form.lastElementChild.cloneNode());
+  check(!probe("002345") && !form.firstElementChild.value);
   document.getElementById("status").textContent = "PASS " + count + " field checks";
 </script>

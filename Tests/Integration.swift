@@ -41,7 +41,7 @@ struct Integration {
         print("Native message framing, cancellation, validation and parent rejection passed.")
 
         guard CommandLine.arguments.contains("--keychain") else { return }
-        let vault = Vault(service: "io.github.harshakvs.CodeSprig.tests." + UUID().uuidString)
+        let vault = Vault(service: "io.github.harshakvs.CodeTap.tests." + UUID().uuidString)
         let item = try Authenticator(label: "Test fixture", host: "login.example.com",
                                      setup: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ")
         try vault.add(item)

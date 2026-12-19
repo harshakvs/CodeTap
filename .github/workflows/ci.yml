@@ -11,3 +11,12 @@ jobs:
           persist-credentials: false
       - run: make test
       - run: make build
+  chrome:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test Tests/Worker.mjs
+      - run: node Scripts/demo.mjs
+      - run: ./Tests/Windows.ps1

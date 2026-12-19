@@ -1,4 +1,4 @@
-# Where CodeSprig fits
+# Where CodeTap fits
 
 The core idea already exists. The question is which access a user wants to grant for faster sign-in. This comparison uses the linked product documentation and repositories. It is not an independent security review of those tools.
 
@@ -10,10 +10,10 @@ The core idea already exists. The question is which access a user wants to grant
 | [Keyden](https://github.com/tasselx/Keyden) | Keychain-backed TOTP with QR import and menu-bar copy | You mainly use authenticator accounts and want QR scanning. |
 | [CodeCatch](https://github.com/ugzv/CodeCatch) | Detects messages and email, supports multiple mail providers and optional agent integrations | You want broad automatic inbox coverage and are comfortable configuring those connections. |
 
-## The trade-off
+## What CodeTap prioritizes
 
-CodeSprig brings three sources into one picker without opening local Messages databases, scanning notifications or connecting to a mailbox. It delegates incoming-code discovery to [macOS](https://developer.apple.com/documentation/bundleresources/information-property-list/nsautofillrequirestextcontenttypeforonetimecodeonmac). That keeps installation small and means some messages need a manual paste.
+The first release put a native Mac picker at the center. Version 0.2 starts in Chrome on Mac or Windows. The user can copy or fill a code while staying on the login page. An optional per-host setting lets the extension offer that choice when the user focuses an explicitly marked verification field.
 
-The menu bar handles ordinary paste anywhere. The optional Chrome integration limits direct fill to an explicit action in a supported field. It has no persistent website grants. An exact hostname narrows the choice for authenticator accounts. Codes selected from Messages or Mail still require a human to verify the destination.
+[Chrome Identity](https://developer.chrome.com/docs/extensions/reference/api/identity) enables an optional Gmail connection without a CodeTap backend. Google grants broad mailbox read access even when a query is narrowly filtered. That trade-off is explicit in the setup flow. The basic extension ships without a Google client or Gmail grant.
 
-A useful next test would measure how often a fresh suggestion appears across different macOS versions, message formats and email providers. Use synthetic codes, count only successful suggestions and failures, and keep message content out of any reports.
+The Mac helper defers message detection to Apple. Android SMS uses [WebOTP](https://developer.chrome.com/docs/identity/cross-device-webotp) with phone approval. Neither path provides universal message access. Manual entry covers unsupported sites and providers.

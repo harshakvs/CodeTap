@@ -1,0 +1,41 @@
+:root{--ink:#102f2b;--muted:#546b67;--green:#00694f;--line:#dce7e1;--mint:#e8f6ef;--paper:#fff;--display:ui-rounded,"SF Pro Rounded",Inter,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:14px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:transparent;font-weight:600}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #36a382;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+.popup{width:354px}
+.panel{padding:18px 19px 16px;background:white;color:var(--ink);font-size:13px}
+.brand,.between,.source,.controls,.tools,.heading{display:flex;align-items:center;gap:8px}
+.heading,.between{justify-content:space-between}
+.brand{font:700 20px var(--display);letter-spacing:-.65px}
+.brand img{display:block;width:34px;height:34px;margin-left:-2px}
+.iconbtn{width:32px;height:32px;display:grid;place-content:center;color:var(--muted);border-radius:8px}
+.iconbtn:hover,.tool:hover{background:#eff5f1;color:var(--green)}
+.site{overflow-wrap:anywhere;font-size:13px;font-weight:600;margin:13px 0 14px;display:flex;align-items:center;gap:7px}
+.site svg,.tool svg{flex-shrink:0;color:var(--green)}
+.ticket{border-radius:16px;padding:15px;background:#eaf7ef;border:1px solid #d7ebdf}
+.source{color:var(--green);font-size:12px;font-weight:650}
+#age{font-size:11px;color:#45665c;font-variant-numeric:tabular-nums}
+.pip{width:7px;height:7px;border-radius:50%;background:#00825c;box-shadow:0 0 0 3px #caeada;margin-left:3px}
+.waiting .pip{animation:blink 1.3s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+#digits{display:block;font:650 36px/1.34 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:2px;margin:9px 0 3px;overflow-wrap:anywhere}
+#digits.small{font-size:27px}
+#detail{color:#415f56;font-size:12px;min-height:18px;overflow-wrap:anywhere}
+#manual{height:43px;width:100%;margin:10px 0 8px;border-radius:9px;border:1px solid #bdcfc1;background:white;padding:0 12px;font-size:16px}
+.controls{margin-top:13px}
+.btn{min-height:41px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;border:1px solid #cadbd2;padding:8px 12px;background:#fff;font-size:14px}
+.btn:hover:not(:disabled){background:#f5faf6}
+.controls .btn{flex:1}
+.btn.main{background:var(--green);border-color:var(--green);color:white}
+.btn.main:hover:not(:disabled){background:#00553f}
+.panel .note{font-size:12px;color:var(--muted);margin:12px 1px 0;overflow-wrap:anywhere}
+.tools{flex-wrap:wrap;gap:3px;margin:12px -5px 0;border-top:1px solid var(--line);padding-top:10px}
+.tool{font-size:12px;color:var(--muted);border-radius:7px;display:inline-flex;gap:5px;padding:6px 7px;align-items:center}
+.auto{border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;padding-top:12px;margin-top:8px;color:var(--muted);font-size:12px}
+.auto input{accent-color:var(--green);width:15px;height:15px;margin:0}
+@media(prefers-reduced-motion:reduce){.waiting .pip{animation:none}}

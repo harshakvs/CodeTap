@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>CodeTap · Try a sample sign-in</title>
+<style>
+/* PANEL */
+body{background:#f5f7f4;color:#102f2b;min-height:100vh}
+main{max-width:1060px;margin:0 auto;padding:26px 30px 36px}
+header,.controls-demo,.bar,.demo-site,.login-top,.try{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between}
+header .brand{font-size:23px}
+header .brand img{height:40px;width:40px}
+.pill{font-size:12px;background:#e2ebe6;color:#49675c;border-radius:20px;padding:6px 11px;font-weight:550}
+h1{font:650 clamp(36px,5vw,55px)/1.04 var(--display);letter-spacing:-2.2px;margin:32px 0 12px}
+.lead{margin:0;color:#4b635e;font-size:16px}
+.controls-demo{justify-content:space-between;margin:25px 0 16px;flex-wrap:wrap}
+.try{border:1px solid #cddbd3;background:#e8ede9;border-radius:12px;padding:4px;gap:1px}
+.try button{font-size:13px;border-radius:8px;padding:8px 15px;color:#556e67;font-weight:550}
+.try button[aria-pressed=true]{color:#0a5440;box-shadow:0 1px 3px #162f241e;background:white}
+#resend{background:none;font-size:13px;color:var(--green);display:flex;gap:6px;align-items:center}
+.window{border-radius:21px;overflow:hidden;background:white;border:1px solid #d1dcd5;box-shadow:0 15px 38px #263b3310}
+.bar{background:#fff;padding:13px 19px;border-bottom:1px solid #d0dcd4}
+.lights{display:flex;gap:6px;margin-right:8px}
+.lights i{background:#cbd4cf;width:10px;height:10px;border-radius:50%}
+.demo-site{background:#f0f4f1;color:#4d625d;font-size:13px;border-radius:18px;padding:7px 16px;gap:5px;flex:1}
+.demo-site span{color:#728881;margin-left:-5px}
+.bar img{width:32px;height:32px}
+.stage{display:grid;grid-template-columns:1fr minmax(300px,354px);align-items:center;gap:32px;padding:20px 24px 26px 45px;min-height:399px;background-color:#e8eeeb;background-image:radial-gradient(#3c725c20 1px,transparent 1px);background-size:14px 14px}
+.login{background:#fff;padding:28px 32px;border:1px solid #dce3e4;box-shadow:0 4px 12px #193e2c06;border-radius:16px;margin:0 auto;width:min(100%,388px);color:#192942}
+.login-top{font-size:20px;font-weight:750;gap:8px;letter-spacing:-.6px}
+.login-top svg{display:block;width:28px;height:28px}
+h2{font-size:23px;letter-spacing:-.7px;font-weight:645;line-height:1.2;margin:22px 0 7px}
+#reason{color:#596878;margin:0 0 18px;font-size:14px;line-height:1.5}
+#entry{width:100%;font:600 25px ui-monospace,monospace;letter-spacing:.39em;text-align:center;border:1px solid #8399ea;box-shadow:0 0 0 3px #2751da12;padding:11px 0 11px .39em;border-radius:10px;outline-offset:0;outline-color:#5469de;background:#fafbff}
+#entry::placeholder{color:#aab5c5}
+#verify{display:block;width:100%;background:#304eb1;color:white;border-radius:10px;padding:12px;margin-top:15px}
+#extension{border-radius:19px;box-shadow:0 12px 36px #0e392624,0 0 0 1px #2e4b3b19;align-self:start;position:relative}
+#extension:before{content:"";position:absolute;right:4px;top:-6px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.explain{color:var(--muted);font-size:13px;margin:18px 3px;display:flex;align-items:center;gap:8px}
+#extension .tools{margin-top:13px;display:block;line-height:1.5;padding-top:13px;font-size:12px;color:#527067}
+#outcome{margin-top:10px;color:var(--green);font-size:13px}
+#outcome:empty{display:none}
+@media(max-width:810px){main{padding:18px 12px}.stage{grid-template-columns:1fr;padding:16px;gap:18px}#extension{grid-row:1;width:min(100%,388px);margin:auto}.lights{display:none}.controls-demo{gap:12px}.login{padding:22px}.bar{padding:10px}.try button{padding:7px 10px}.demo-site span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="ICON" alt="">CodeTap</div><div class="pill">Offline demo</div></header>
+<h1>One code. Two ways to use it.</h1>
+<p class="lead">Try a sample sign-in. Choose a source, then copy the code or autofill it on Roho.</p>
+<div class="controls-demo">
+<div class="try" aria-label="Sample source"><button aria-pressed="true">Gmail</button><button aria-pressed="false">iMessage</button><button aria-pressed="false">Android SMS</button></div>
+<button id="resend"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Send a new sample</button>
+</div>
+<div class="window">
+<div class="bar"><div class="lights"><i></i><i></i><i></i></div>
+<div class="demo-site"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7 12l4 4 6-7"/></svg>login.roho.example<span>/verify</span></div>
+<img src="ICON" alt="CodeTap extension"></div>
+<div class="stage">
+<section class="login">
+<div class="login-top"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#304eb1"/><path d="M9 24V8h8a5 5 0 0 1 0 10h-3l8 6" stroke="white" stroke-width="3.5" stroke-linejoin="round"/></svg>Roho</div>
+<h2>Verify your sign-in</h2><p id="reason"></p>
+<input aria-label="Sample verification code" autocomplete="off" id="entry" inputmode="numeric" placeholder="••••••" maxlength="6">
+<button id="verify" disabled>Verify sample code</button>
+<div role="status" id="outcome"></div>
+</section>
+<aside id="extension"></aside>
+</div></div>
+<p class="explain">Simulated delivery only. This page works offline and never connects to an account. Copy writes the sample code to your clipboard.</p>
+</main>
+<script>
+// GMAIL
+// PANEL
+const select = id => document.getElementById(id);
+const panel = makePanel(select("extension"),"ICON");
+const buttons = Array.from(document.querySelectorAll(".try button"));
+panel.el("settings").hidden = true;
+document.querySelector(".auto").hidden = true;
+const method = document.querySelector(".tools");
+panel.target("login.roho.example",true);
+const entry = select("entry"), verify = select("verify"), outcome = select("outcome");
+let mode=0, timer, sequence=0, expected, delivered;
+const details = [
+ ["security@roho.example", "We sent a six-digit code to your email.","In the extension, connect Gmail and pair a sender with the exact login site."],
+ ["Messages on Mac","We sent a six-digit code to your phone.","On Mac, select an available system suggestion in the code field or the Mac helper."],
+ ["Approved on Android","We sent a six-digit code to your phone.","Android uses Chrome WebOTP. A compatible SMS and phone approval are required."]
+];
+function show(index) {
+  mode=index;clearTimeout(timer);delivered=false;
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(index===i)));
+  expected=String((48621+sequence++*134857)%1000000).padStart(6,"0");
+  select("reason").textContent=details[mode][1];
+  method.textContent=details[mode][2];
+  entry.value="";entry.disabled=false;verify.disabled=true;verify.textContent="Verify sample code";outcome.textContent="";
+  panel.wait("Waiting for "+buttons[index].textContent, "Sample code on its way…");
+  timer=setTimeout(()=>{
+    const code = codeFromText("Your Roho sign-in code is "+expected+".");
+    delivered=true;
+    panel.ready(code,buttons[index].textContent,details[index][0]);
+    check();
+  },950);
+}
+function check(){
+  verify.disabled=!delivered||entry.value.length!==6; outcome.textContent="";
+}
+entry.oninput=check;
+verify.onclick=()=>{
+  if (entry.value!==expected) {outcome.textContent="That sample code doesn’t match. Try again.";return;}
+  outcome.textContent="Success! Send another sample to try a different source.";
+  verify.textContent="Verified ✓"; verify.disabled=true; entry.disabled=true;
+  panel.el("fill").disabled=true; panel.note("Sample sign-in complete.");
+};
+panel.el("fill").onclick=()=>{
+  if (!panel.read())return;
+  entry.value=panel.read();check();
+  outcome.textContent="Filled. You can now verify the sample code.";
+  panel.note("Filled on login.roho.example. You decide when to verify.");
+};
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+select("resend").onclick=()=>show(mode);show(0);
+</script>
+</body></html>

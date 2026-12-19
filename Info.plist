@@ -2,13 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleExecutable</key><string>CodeSprig</string>
-    <key>CFBundleName</key><string>CodeSprig</string>
-    <key>CFBundleIdentifier</key><string>io.github.harshakvs.CodeSprig</string>
+    <key>CFBundleExecutable</key><string>CodeTap</string>
+    <key>CFBundleName</key><string>CodeTap</string>
+    <key>CFBundleIdentifier</key><string>io.github.harshakvs.CodeTap</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleShortVersionString</key><string>0.1.0</string>
-    <key>CFBundleIconFile</key><string>CodeSprig.icns</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>0.2.0</string>
+    <key>CFBundleIconFile</key><string>CodeTap.icns</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>

@@ -45,10 +45,10 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.mainMenu = bar
         if destination == nil {
             let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-            item.button?.image = NSImage(systemSymbolName: "leaf", accessibilityDescription: "CodeSprig")
+            item.button?.image = NSImage(systemSymbolName: "ellipsis.rectangle", accessibilityDescription: "CodeTap")
             item.button?.target = self
             item.button?.action = #selector(toggle)
-            item.button?.toolTip = "CodeSprig"
+            item.button?.toolTip = "CodeTap"
             status = item
             registerShortcut()
         }
@@ -69,7 +69,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let id = EventHotKeyID(signature: 0x53505247, id: 1)
         if RegisterEventHotKey(UInt32(kVK_ANSI_O), UInt32(controlKey | optionKey), id,
                                GetApplicationEventTarget(), 0, &hotkey) == noErr {
-            status?.button?.toolTip = "CodeSprig  ⌃⌥O"
+            status?.button?.toolTip = "CodeTap  ⌃⌥O"
         }
     }
 
@@ -92,7 +92,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 try self.clipboard.copy(code, for: lifetime)
                 self.status?.button?.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: "Copied")
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
-                    self?.status?.button?.image = NSImage(systemSymbolName: "leaf", accessibilityDescription: "CodeSprig")
+                    self?.status?.button?.image = NSImage(systemSymbolName: "ellipsis.rectangle", accessibilityDescription: "CodeTap")
                 }
             }
             self.close(restore: true)

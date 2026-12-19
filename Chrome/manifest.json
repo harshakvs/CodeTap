@@ -1,17 +1,39 @@
 {
   "manifest_version": 3,
-  "name": "CodeSprig",
-  "version": "0.1.0",
-  "description": "Choose a verification code on your Mac and fill the focused OTP field in Chrome.",
-  "minimum_chrome_version": "106",
+  "name": "CodeTap",
+  "version": "0.2.0",
+  "description": "Choose Copy or Autofill for a verification code in desktop Chrome. Optional Gmail lookup, Android SMS and Mac helper.",
+  "minimum_chrome_version": "127",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArwd4fKYexIPIPSgYvoMuomlfVTxPoxcZd/li/4UU3gTnf7aZTeMQbstjU7vTHSA0PZRfsmGGvMgsW/n3QXNnHpXmfjw3NcxQnKrlcf3fyC2gDz5jFVAAe1wV06OOMPikEyOytmXWK7cm78EOHt9NUUwMK6/z51ouKQc7fVski3LDOLry2ABTUUVkd8m0Oasdl8zbYFIyRCO7GRYtLjsoqkSKUt3eJvxn1NauL+Snynfus4nT9nf1duIHG2n7TZLMIGa2IhAF54tLMvJthDFVBO4ay9lo847lR21xbwVTujkS4oGMk4yiDgDV3R1huP0AuvwoUf9x7Y2P6KfnBn2L+wIDAQAB",
-  "permissions": ["activeTab", "scripting", "nativeMessaging"],
-  "background": { "service_worker": "worker.js" },
-  "action": { "default_title": "CodeSprig · Fill the focused code field" },
-  "icons": {"128": "icon.png"},
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CodeTap · Verification codes"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
   "commands": {
     "_execute_action": {
-      "suggested_key": { "mac": "Command+Shift+Y" }
+      "suggested_key": {
+        "mac": "Command+Shift+Y",
+        "default": "Ctrl+Shift+Y"
+      }
     }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_page": "settings.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://gmail.googleapis.com; base-uri 'none'"
   }
 }

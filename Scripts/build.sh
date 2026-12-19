@@ -1,18 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-app=".build/CodeSprig.app"
-binary="$app/Contents/MacOS/CodeSprig"
-mkdir -p "$app/Contents/"{Resources,MacOS} .build/CodeSprig.iconset
+app=".build/CodeTap.app"
+binary="$app/Contents/MacOS/CodeTap"
+mkdir -p "$app/Contents/"{Resources,MacOS} .build/CodeTap.iconset
 cp Info.plist "$app/Contents/"
 Scripts/swiftc.sh Scripts/Icon.swift -o .build/icon
 .build/icon
-iconutil -c icns .build/CodeSprig.iconset -o "$app/Contents/Resources/CodeSprig.icns"
+iconutil -c icns .build/CodeTap.iconset -o "$app/Contents/Resources/CodeTap.icns"
 if [[ "${1:-}" == --universal ]]; then
     for target in arm64 x86_64; do
-        ARCH="$target" Scripts/swiftc.sh -O -whole-module-optimization Sources/*.swift -o ".build/CodeSprig-$target"
+        ARCH="$target" Scripts/swiftc.sh -O -whole-module-optimization Sources/*.swift -o ".build/CodeTap-$target"
     done
-    lipo -create .build/CodeSprig-{arm64,x86_64} -output "$binary"
+    lipo -create .build/CodeTap-{arm64,x86_64} -output "$binary"
 else
     Scripts/swiftc.sh -O -whole-module-optimization Sources/*.swift -o "$binary"
 fi

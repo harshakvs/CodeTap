@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>CodeTap · Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="settings.css">
+<body><main>
+<div class="brand"><img src="icon.png" alt="">CodeTap</div>
+<h1>Get codes from Gmail</h1>
+<p>Choose which sender belongs to each login site. While the popup is open on a matching field, CodeTap checks for a recent code for up to one minute.</p>
+<section id="install">
+<h2>1. Configure Google sign-in</h2>
+<p>This preview needs a Google OAuth client for a Chrome extension. Use your own project or a client from a maintainer you trust. Never enter a client secret.</p>
+<details open><summary>Personal setup</summary><ol>
+<li>In <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud</a>, create or select a project and enable the Gmail API.</li>
+<li>In Google Auth Platform, complete Branding, set the audience to External in Testing, and add your own email as a test user. Add <code>gmail.readonly</code> in Data Access.</li>
+<li>Create a <b>Chrome Extension</b> OAuth client in Clients using this extension ID<br><code id="ext"></code></li>
+<li>Paste its public client ID below. Save the downloaded manifest as <code>manifest.json</code> in the unpacked Chrome folder, replacing the original.</li>
+<li>Reload CodeTap on <code>chrome://extensions</code>. Return to Settings to sign in.</li>
+</ol></details>
+<label>Public client ID<input type="text" id="client" spellcheck="false" placeholder="123…apps.googleusercontent.com"></label>
+<button class="btn" id="download">Download manifest</button>
+</section>
+<section id="auth" hidden>
+<h2>1. Google sign-in</h2>
+<p>Google grants read access to your entire mailbox. CodeTap requests the newest matching Inbox message’s headers and preview, then checks the sender and age locally. No CodeTap server receives your messages.</p>
+<button id="connect" class="btn main">Connect Gmail</button> <button id="disconnect" class="btn">Disconnect</button>
+<p id="account"></p>
+</section>
+<section><h2>2. Pair a sender and a login site</h2>
+<p>Check these in the address bar and a previous genuine email. Use an exact hostname and a complete sender address. A bad pairing could send your code to the wrong site.</p>
+<form id="pair"><label>Login hostname<input id="site" required spellcheck="false" placeholder="login.roho.example"></label>
+<label>Verification email sender<input id="sender" type="email" required spellcheck="false" placeholder="security@roho.example"></label>
+<button class="btn main">Save pairing</button></form>
+<div id="rules"></div></section>
+<div role="status" id="status"></div>
+<p>Only use CodeTap on trusted devices. You can revoke Gmail permission from your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account</a>.</p>
+</main>
+<script src="target.js"></script><script src="gmail.js"></script><script src="settings.js"></script></body></html>

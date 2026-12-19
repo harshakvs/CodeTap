@@ -1,20 +1,20 @@
 #!/bin/bash
 set -eu
 # Optional, user-level registration. No changes to browser settings or extensions.
-host="io.github.harshakvs.codesprig"
+host="io.github.harshakvs.codetap"
 dir="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts"
-app="${1:-/Applications/CodeSprig.app}"
-binary="$app/Contents/MacOS/CodeSprig"
+app="${1:-/Applications/CodeTap.app}"
+binary="$app/Contents/MacOS/CodeTap"
 if [[ "$app" != /* || ! -x "$binary" ]]; then
-    echo "Pass the absolute path of your installed CodeSprig.app" >&2
+    echo "Pass the absolute path of your installed CodeTap.app" >&2
     exit 1
 fi
 mkdir -p "$dir"
 file="$dir/$host.json"
-temp="$(mktemp "$dir/.codesprig.XXXXXX")"
+temp="$(mktemp "$dir/.codetap.XXXXXX")"
 plutil -create xml1 "$temp"
 plutil -insert name -string "$host" "$temp"
-plutil -insert description -string "CodeSprig picker" "$temp"
+plutil -insert description -string "CodeTap picker" "$temp"
 plutil -insert path -string "$binary" "$temp"
 plutil -insert type -string stdio "$temp"
 plutil -insert allowed_origins -json '["chrome-extension://dknbeildjobegmpknjcjdblnjpnljjfb/"]' "$temp"

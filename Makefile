@@ -20,3 +20,7 @@ fields:
 preview:
 	Scripts/swiftc.sh Sources/Codes.swift Sources/Vault.swift Sources/Picker.swift Tests/Render.swift -o .build/render
 	.build/render
+
+.PHONY: demo
+demo:
+	node Scripts/demo.mjs

@@ -18,17 +18,21 @@ func render(size: Int, destination: String) throws {
                            start: .init(x: 13, y: 93), end: .init(x: 90, y: 8),
                            options: [.drawsAfterEndLocation, .drawsBeforeStartLocation])
     ctx.setFillColor(CGColor(gray: 1, alpha: 1))
-    ctx.move(to: CGPoint(x: 47, y: 41))
-    ctx.addCurve(to: CGPoint(x: 24, y: 70), control1: .init(x: 31, y: 42), control2: .init(x: 25, y: 52))
-    ctx.addCurve(to: CGPoint(x: 47, y: 41), control1: .init(x: 42, y: 69), control2: .init(x: 48, y: 57))
-    ctx.fillPath()
-    ctx.move(to: CGPoint(x: 52, y: 42))
-    ctx.addCurve(to: CGPoint(x: 77, y: 78), control1: .init(x: 51, y: 63), control2: .init(x: 59, y: 76))
-    ctx.addCurve(to: CGPoint(x: 52, y: 42), control1: .init(x: 77, y: 57), control2: .init(x: 70, y: 46))
-    ctx.fillPath()
-    for x in [31, 50, 69] {
-        ctx.fillEllipse(in: .init(x: x - 5, y: 21, width: 10, height: 10))
+    for x in [27, 48, 69] {
+        ctx.fillEllipse(in: .init(x: x - 6, y: 55, width: 12, height: 12))
     }
+    ctx.setStrokeColor(CGColor(gray: 1, alpha: 1))
+    ctx.setLineWidth(5)
+    ctx.setLineCap(.round)
+    ctx.move(to: CGPoint(x: 26, y: 35))
+    ctx.addLine(to: CGPoint(x: 47, y: 35))
+    ctx.strokePath()
+    ctx.move(to: CGPoint(x: 58, y: 48))
+    ctx.addLine(to: CGPoint(x: 85, y: 37))
+    ctx.addLine(to: CGPoint(x: 74, y: 33))
+    ctx.addLine(to: CGPoint(x: 70, y: 21))
+    ctx.closePath()
+    ctx.fillPath()
     let output = CGImageDestinationCreateWithURL(URL(fileURLWithPath: destination) as CFURL,
                                                  UTType.png.identifier as CFString, 1, nil)!
     CGImageDestinationAddImage(output, ctx.makeImage()!, nil)
@@ -38,6 +42,6 @@ func render(size: Int, destination: String) throws {
 for size in [16,32,128,256,512] {
     for scale in [1,2] {
         let suffix = scale == 2 ? "@2x" : ""
-        try render(size: size * scale, destination: ".build/CodeSprig.iconset/icon_\(size)x\(size)\(suffix).png")
+        try render(size: size * scale, destination: ".build/CodeTap.iconset/icon_\(size)x\(size)\(suffix).png")
     }
 }

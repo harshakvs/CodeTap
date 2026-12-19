@@ -54,7 +54,7 @@ final class Session: ObservableObject {
         auth = context
         error = nil
         busy = true
-        let reason = delete ? "Remove this authenticator from CodeSprig" :
+        let reason = delete ? "Remove this authenticator from CodeTap" :
             (destination.map { "Fill a verification code on " + $0 } ?? "Copy a verification code")
         Task {
             defer { busy = false; auth = nil }
@@ -91,14 +91,14 @@ final class Session: ObservableObject {
     }
 }
 
-struct Sprig: View {
+struct TapMark: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(LinearGradient(colors: [Color(red: 0.13, green: 0.58, blue: 0.41),
                                              Color(red: 0.02, green: 0.32, blue: 0.26)],
                                      startPoint: .topLeading, endPoint: .bottomTrailing))
-            Image(systemName: "leaf.fill").font(.system(size: 19, weight: .medium)).foregroundStyle(.white)
+            Image(systemName: "hand.tap.fill").font(.system(size: 19, weight: .medium)).foregroundStyle(.white)
         }.frame(width: 34, height: 34)
     }
 }
@@ -118,8 +118,8 @@ struct PickerView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Sprig()
-                Text("CodeSprig").font(.system(size: 19, weight: .semibold, design: .rounded))
+                TapMark()
+                Text("CodeTap").font(.system(size: 19, weight: .semibold, design: .rounded))
                 Spacer()
                 if model.shortcut {
                     Text("⌃ ⌥ O").font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)

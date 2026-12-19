@@ -40,7 +40,7 @@ struct Vault {
 
     func add(_ item: Authenticator) throws {
         var fields = query(item.account.id)
-        fields[kSecAttrLabel as String] = "CodeSprig · " + item.account.label
+        fields[kSecAttrLabel as String] = "CodeTap · " + item.account.label
         fields[kSecAttrComment as String] = String(decoding: try JSONEncoder().encode(item.account), as: UTF8.self)
         fields[kSecValueData as String] = try JSONEncoder().encode(item)
         try check(SecItemAdd(fields as CFDictionary, nil))
@@ -54,7 +54,7 @@ struct Vault {
         try check(SecItemCopyMatching(fields as CFDictionary, &result))
         guard let raw = result as? Data,
               let item = try? JSONDecoder().decode(Authenticator.self, from: raw),
-              item.account == account else { throw Issue("Account changed. Reopen CodeSprig and try again.") }
+              item.account == account else { throw Issue("Account changed. Reopen CodeTap and try again.") }
         return item
     }
 
