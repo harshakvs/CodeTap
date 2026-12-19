@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CodeSprig local field checks</title>
+<script src="../Chrome/field.js"></script>
+<body>
+<form><input autocomplete="one-time-code" id="test"></form>
+<output id="status">FAILED</output>
+<script>
+  const form = document.querySelector('form');
+  let submitted = false, count = 0, inputs = 0;
+  form.addEventListener('submit', event => { event.preventDefault(); submitted = true; });
+  form.addEventListener('input', () => inputs++);
+  function check(pass) {
+    const status = document.getElementById("status");
+    if (!pass) {
+      status.textContent = "FAILED step " + (count+1);
+      throw Error(status.textContent);
+    }
+    count++;
+  }
+  const probe = (code = null) => useField(location.origin, "local", code);
+  const setup = html => {
+    form.innerHTML = html;
+    const field = form.querySelector("input");
+    field.focus();
+    return field;
+  };
+  const field = document.querySelector("input");
+  field.focus();
+  check(probe());
+  check(!useField("https://different.example", "local", "000001"));
+  check(probe("000001"));
+  check(field.value === "000001" && inputs === 1 && !submitted);
+  field.value = "";
+  check(!probe("000001"));
+  check(probe());
+  field.readOnly = true;
+  check(!probe("000001"));
+  check(!probe.call(null));
+  setup('<input name="search">');
+  check(!probe());
+  setup('<input name="otp" type="password">');
+  check(!probe());
+  setup('<input autocomplete="one-time-code" maxlength="1">');
+  check(!probe());
+  setup('<input name="otp" style="opacity:0">');
+  check(!probe());
+  setup('<input name="otp" value="123456">');
+  check(!probe());
+  setup('<input placeholder="Verification code" maxlength="6">');
+  check(probe() && !probe("12345678"));
+  setup('<input name="totp">');
+  check(probe());
+  const other = setup('<input name="totp">');
+  check(!probe("000001") && !other.value);
+  check(probe() && !probe("<hack>"));
+  check(probe());
+  location.hash = "navigated";
+  check(!probe("000001"));
+  setup('<label>Security code<input type="tel"></label>');
+  check(probe() && probe("123456"));
+  check(!submitted && inputs === 2);
+  document.getElementById("status").textContent = "PASS " + count + " field checks";
+</script>
